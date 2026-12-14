@@ -40,6 +40,25 @@ vcut run -f edit.vcut                    # final render (H.264 + AAC, faststart)
 Errors point at the spot and list what's allowed:
 `line 1:29 text(): unknown argument 'colour' (takes: text, pos, font_size, color, accent, …)`.
 
+## 🎄 Real example: vcut vs. a hand-written ffmpeg pipeline
+
+A 9:16 Christmas reel (5 phone shots cut to the beat, hook text, CTA on the last shot) was first made
+with a custom Python + ffmpeg + HTML-overlay script, then remade with one
+[vcut script](examples/christmas-reel.vcut). Left of each pair: old pipeline, right: vcut.
+
+![old pipeline vs vcut, 4 moments](docs/compare.jpg)
+
+| | old Python + ffmpeg pipeline | vcut |
+|---|---|---|
+| Edit | ~60 lines of Python + HTML templates | [12-line script](examples/christmas-reel.vcut) |
+| Cuts | 5 shots, beat-snapped | identical, frame-exact, checked with `vcut verify` |
+| Text | Inter Tight Black, emoji | Liberation Sans Bold, no emoji |
+| Render (8.3 s, 1080×1920, old laptop CPU) | 100 s | 167 s `final` · 86 s `fast` |
+
+Videos (no sound, the song is copyrighted): [old pipeline](https://github.com/jakubvavradev/vcut/releases/download/v0.1.0/demo-old-pipeline.mp4) · [vcut](https://github.com/jakubvavradev/vcut/releases/download/v0.1.0/demo-vcut.mp4)
+
+The comparison also found and fixed two gaps: phone videos with a rotation flag, and `\n` / `*accent*` in text.
+
 ## ✨ What it does
 
 - **Cutting:** frame-exact ranges (`frame: a..b` or `t: 1.2s..4s`), concat, crossfades, `speed(2)` and
