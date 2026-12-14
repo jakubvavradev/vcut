@@ -1,0 +1,24 @@
+[package]
+name = "vcut"
+version = "0.1.0"
+edition = "2021"
+description = "Headless, frame-accurate video editing engine for AI agents"
+license = "MIT"
+repository = "https://github.com/jakubvavradev/vcut"
+
+[dependencies]
+serde_json = "1"
+tiny-skia = "0.11"
+ab_glyph = "0.2"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
