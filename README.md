@@ -50,7 +50,7 @@ with a custom Python + ffmpeg + HTML-overlay script, then remade with one
 
 | | old Python + ffmpeg pipeline | vcut |
 |---|---|---|
-| Edit | ~60 lines of Python + HTML templates | [12-line script](examples/christmas-reel.vcut) |
+| Edit | 72 lines of Python on top of ~220 lines of helpers (ffmpeg, headless-browser text) | [10-line script](examples/christmas-reel.vcut) |
 | Cuts | 5 shots, beat-snapped | identical, frame-exact, checked with `vcut verify` |
 | Text | Inter Tight Black, emoji | Liberation Sans Bold, no emoji |
 | Render (8.3 s, 1080×1920, old laptop CPU) | 100 s | 167 s `final` · 86 s `fast` |
